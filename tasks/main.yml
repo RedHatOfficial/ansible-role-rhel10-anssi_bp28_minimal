@@ -4,6 +4,11 @@
   tags:
   - always
 
+- name: Gather the service facts
+  ansible.builtin.service_facts: null
+  tags:
+  - always
+
 - name: Ensure sequoia-sq is installed
   ansible.builtin.package:
     name: sequoia-sq
@@ -20,6 +25,8 @@
   tags:
   - CCE-86458-7
   - DISA-STIG-RHEL-10-001020
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - PCI-DSSv4-6.3
   - PCI-DSSv4-6.3.3
   - enable_strategy
@@ -58,6 +65,8 @@
     state: absent
   tags:
   - CCE-86596-4
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - disable_strategy
   - low_complexity
   - low_disruption
@@ -79,6 +88,8 @@
   tags:
   - CCE-88105-2
   - DISA-STIG-RHEL-10-200020
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -106,7 +117,8 @@
     state: absent
   tags:
   - CCE-90545-5
-  - NIST-800-171-3.1.13
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.4
   - disable_strategy
@@ -129,7 +141,8 @@
     state: absent
   tags:
   - CCE-89287-7
-  - DISA-STIG-RHEL-10-200050
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - NIST-800-53-CM-6(a)
   - NIST-800-53-CM-7(a)
   - NIST-800-53-CM-7(b)
@@ -142,7 +155,6 @@
   - no_reboot_needed
   - package_tftp-server_removed
   when:
-  - DISA_STIG_RHEL_10_200050 | bool
   - disable_strategy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -157,6 +169,8 @@
   tags:
   - CCE-88586-3
   - DISA-STIG-RHEL-10-200070
+  - NIST-800-171-03.04.06
+  - NIST-800-171-03.04.08
   - PCI-DSSv4-2.2
   - PCI-DSSv4-2.2.4
   - disable_strategy
@@ -264,7 +278,7 @@
   - CCE-88404-9
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001030
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -316,7 +330,6 @@
   tags:
   - CCE-89409-7
   - DISA-STIG-RHEL-10-001040
-  - NIST-800-171-3.4.8
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -342,7 +355,6 @@
   tags:
   - CCE-88176-3
   - CJIS-5.10.4.1
-  - NIST-800-171-3.4.8
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -376,6 +388,8 @@
     option: gpgcheck
     value: '1'
     no_extra_spaces: true
+    create: false
+    owner: root
   loop: '{{ repo_grep_results.stdout |regex_findall( ''(.+\.repo):\[(.+)\]\n?'' ) if repo_grep_results is not skipped else
     [] }}'
   when:
@@ -389,7 +403,6 @@
   tags:
   - CCE-88176-3
   - CJIS-5.10.4.1
-  - NIST-800-171-3.4.8
   - NIST-800-53-CM-11(a)
   - NIST-800-53-CM-11(b)
   - NIST-800-53-CM-5(3)
@@ -418,7 +431,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -461,7 +474,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -494,7 +507,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -529,7 +542,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -562,7 +575,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -596,7 +609,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -631,7 +644,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -649,6 +662,7 @@
 
 - name: 'Ensure Red Hat GPG Key Installed: Import RedHat GPG key'
   ansible.builtin.command: rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+  changed_when: true
   when:
   - DISA_STIG_RHEL_10_001020 | bool
   - ensure_redhat_gpgkey_installed | bool
@@ -665,7 +679,7 @@
   - CCE-88256-3
   - CJIS-5.10.4.1
   - DISA-STIG-RHEL-10-001020
-  - NIST-800-171-3.4.8
+  - NIST-800-171-03.14.01
   - NIST-800-53-CM-5(3)
   - NIST-800-53-CM-6(a)
   - NIST-800-53-SC-12
@@ -688,6 +702,7 @@
       name: dnf-automatic.timer
       enabled: 'yes'
       state: started
+      masked: 'false'
     when:
     - '"dnf-automatic" in ansible_facts.packages'
   when:
@@ -727,7 +742,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -759,7 +773,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -795,22 +808,28 @@
       - authselect integrity check passed
   - name: Limit Password Reuse - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Limit Password Reuse - Ensure "with-pwhistory" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature with-pwhistory
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-pwhistory")
   - name: Limit Password Reuse - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -828,7 +847,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -873,7 +891,10 @@
         - authselect integrity check passed
     - name: Limit Password Reuse - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -894,10 +915,14 @@
       - result_authselect_profile.stdout is not match("custom/")
     - name: Limit Password Reuse - Get authselect current features to also enable them in the custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -912,6 +937,7 @@
     - name: Limit Password Reuse - Create an authselect custom profile based on the current profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -920,6 +946,7 @@
     - name: Limit Password Reuse - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -928,36 +955,29 @@
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Limit Password Reuse - Ensure the authselect custom profile is selected
+    - name: Limit Password Reuse - Ensure the authselect custom profile and features are selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Limit Password Reuse - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Limit Password Reuse - Change the PAM file to be edited according to the custom authselect profile
       ansible.builtin.set_fact:
         pam_file_path: /etc/authselect/{{ authselect_custom_profile }}/{{ pam_file_path | basename }}
@@ -1005,6 +1025,7 @@
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present is defined
       - result_authselect_present.stat.exists
@@ -1022,14 +1043,13 @@
   - no_reboot_needed | bool
   - '"kernel-core" in ansible_facts.packages'
   - '"libpwquality" in ansible_facts.packages'
-  - '(result_authselect_available_features.stdout is defined and result_authselect_available_features.stdout is not search("with-pwhistory"))
-    or result_authselect_available_features is not defined
+  - 'result_authselect_available_features is not defined or result_authselect_available_features is skipped or result_authselect_available_features.stdout
+    is not search("with-pwhistory")
 
     '
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -1058,7 +1078,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -1118,7 +1137,10 @@
             - authselect integrity check passed
         - name: Limit Password Reuse - Get authselect current profile
           ansible.builtin.shell:
-            cmd: authselect current -r | awk '{ print $1 }'
+            cmd: 'set -o pipefail
+
+              authselect current -r | awk ''{ print $1 }'''
+            executable: /bin/bash
           register: result_authselect_profile
           changed_when: false
           when:
@@ -1139,10 +1161,14 @@
           - result_authselect_profile.stdout is not match("custom/")
         - name: Limit Password Reuse - Get authselect current features to also enable them in the custom profile
           ansible.builtin.shell:
-            cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+            cmd: 'set -o pipefail
+
+              authselect current | tail -n+3 | awk ''{ print $2 }'''
+            executable: /bin/bash
           register: result_authselect_features
           changed_when: false
           check_mode: false
+          failed_when: false
           when:
           - result_authselect_profile is not skipped
           - authselect_current_profile is not match("custom/")
@@ -1157,6 +1183,7 @@
         - name: Limit Password Reuse - Create an authselect custom profile based on the current profile
           ansible.builtin.command:
             cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+          changed_when: true
           when:
           - result_authselect_profile is not skipped
           - result_authselect_check_cmd is success
@@ -1165,6 +1192,7 @@
         - name: Limit Password Reuse - Create an authselect custom profile based on sssd profile
           ansible.builtin.command:
             cmd: authselect create-profile hardening -b sssd
+          changed_when: true
           when:
           - result_authselect_profile is not skipped
           - result_authselect_check_cmd is success
@@ -1173,36 +1201,30 @@
         - name: Limit Password Reuse - Ensure authselect changes are applied
           ansible.builtin.command:
             cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+          changed_when: true
           when:
           - result_authselect_check_cmd is success
           - result_authselect_profile is not skipped
           - authselect_current_profile is not match("custom/")
           - authselect_custom_profile is not match(authselect_current_profile)
-        - name: Limit Password Reuse - Ensure the authselect custom profile is selected
+        - name: Limit Password Reuse - Ensure the authselect custom profile and features are selected
           ansible.builtin.command:
-            cmd: authselect select {{ authselect_custom_profile }}
+            cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ')
+              }}
           register: result_pam_authselect_select_profile
+          changed_when: true
           when:
           - result_authselect_check_cmd is success
           - result_authselect_profile is not skipped
           - authselect_current_profile is not match("custom/")
           - authselect_custom_profile is not match(authselect_current_profile)
-        - name: Limit Password Reuse - Restore the authselect features in the custom profile
-          ansible.builtin.command:
-            cmd: authselect enable-feature {{ item }}
-          loop: '{{ result_authselect_features.stdout_lines }}'
-          register: result_pam_authselect_restore_features
-          when:
-          - result_authselect_profile is not skipped
-          - result_authselect_features is not skipped
-          - result_pam_authselect_select_profile is not skipped
         - name: Limit Password Reuse - Ensure authselect changes are applied
           ansible.builtin.command:
             cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+          changed_when: true
           when:
           - result_authselect_check_cmd is success
           - result_authselect_profile is not skipped
-          - result_pam_authselect_restore_features is not skipped
         - name: Limit Password Reuse - Change the PAM file to be edited according to the custom authselect profile
           ansible.builtin.set_fact:
             pam_file_path: /etc/authselect/{{ authselect_custom_profile }}/{{ pam_file_path | basename }}
@@ -1229,6 +1251,7 @@
       - name: Limit Password Reuse - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b
+        changed_when: true
         when:
         - result_authselect_present.stat.exists
         - result_pam_option_removal is changed
@@ -1247,7 +1270,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -1292,7 +1314,10 @@
         - authselect integrity check passed
     - name: Limit Password Reuse - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -1313,10 +1338,14 @@
       - result_authselect_profile.stdout is not match("custom/")
     - name: Limit Password Reuse - Get authselect current features to also enable them in the custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -1331,6 +1360,7 @@
     - name: Limit Password Reuse - Create an authselect custom profile based on the current profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -1339,6 +1369,7 @@
     - name: Limit Password Reuse - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -1347,36 +1378,29 @@
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Limit Password Reuse - Ensure the authselect custom profile is selected
+    - name: Limit Password Reuse - Ensure the authselect custom profile and features are selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Limit Password Reuse - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Limit Password Reuse - Change the PAM file to be edited according to the custom authselect profile
       ansible.builtin.set_fact:
         pam_file_path: /etc/authselect/{{ authselect_custom_profile }}/{{ pam_file_path | basename }}
@@ -1423,6 +1447,7 @@
     - name: Limit Password Reuse - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present is defined
       - result_authselect_present.stat.exists
@@ -1466,10 +1491,11 @@
   - name: Limit Password Reuse - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_present.stat.exists
-    - (result_pam_remember_add is defined and result_pam_remember_add.changed) or (result_pam_remember_edit is defined and
-      result_pam_remember_edit.changed)
+    - (result_pam_accounts_password_pam_unix_remember_add is defined and result_pam_accounts_password_pam_unix_remember_add.changed)
+      or (result_pam_accounts_password_pam_unix_remember_edit is defined and result_pam_accounts_password_pam_unix_remember_edit.changed)
   when:
   - accounts_password_pam_unix_remember | bool
   - configure_strategy | bool
@@ -1483,7 +1509,6 @@
   tags:
   - CCE-87288-7
   - CJIS-5.6.2.1.1
-  - NIST-800-171-3.5.8
   - NIST-800-53-IA-5(1)(e)
   - NIST-800-53-IA-5(f)
   - PCI-DSS-Req-8.2.5
@@ -1514,7 +1539,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -1550,22 +1575,28 @@
       - authselect integrity check passed
   - name: Lock Accounts After Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Lock Accounts After Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -1584,7 +1615,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -1655,7 +1686,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -1686,7 +1717,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -1720,7 +1751,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -1772,7 +1803,10 @@
           - authselect integrity check passed
       - name: Lock Accounts After Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -1794,10 +1828,14 @@
       - name: Lock Accounts After Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -1812,6 +1850,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -1820,6 +1859,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -1828,36 +1868,29 @@
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Lock Accounts After Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -1886,6 +1919,7 @@
     - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -1928,7 +1962,10 @@
           - authselect integrity check passed
       - name: Lock Accounts After Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -1950,10 +1987,14 @@
       - name: Lock Accounts After Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -1968,6 +2009,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -1976,6 +2018,7 @@
       - name: Lock Accounts After Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -1984,36 +2027,29 @@
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Lock Accounts After Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Lock Accounts After Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Lock Accounts After Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -2042,6 +2078,7 @@
     - name: Lock Accounts After Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -2062,7 +2099,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2153,7 +2190,7 @@
   - CCE-87388-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600410
-  - NIST-800-171-3.1.8
+  - NIST-800-171-03.01.08
   - NIST-800-53-AC-7(a)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.6
@@ -2217,10 +2254,14 @@
       - authselect integrity check passed
   - name: Configure the root Account for Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Configure the root Account for Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect
@@ -2228,12 +2269,14 @@
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -2427,7 +2470,10 @@
           - authselect integrity check passed
       - name: Configure the root Account for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -2450,10 +2496,14 @@
       - name: Configure the root Account for Failed Password Attempts - Get authselect current features to also enable them
           in the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -2470,6 +2520,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2479,6 +2530,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2487,36 +2539,30 @@
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile and features
+          are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Configure the root Account for Failed Password Attempts - Change the PAM file to be edited according to the
           custom authselect profile
         ansible.builtin.set_fact:
@@ -2545,6 +2591,7 @@
     - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -2589,7 +2636,10 @@
           - authselect integrity check passed
       - name: Configure the root Account for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -2612,10 +2662,14 @@
       - name: Configure the root Account for Failed Password Attempts - Get authselect current features to also enable them
           in the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -2632,6 +2686,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2641,6 +2696,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -2649,36 +2705,30 @@
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Configure the root Account for Failed Password Attempts - Ensure the authselect custom profile and features
+          are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Configure the root Account for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Configure the root Account for Failed Password Attempts - Change the PAM file to be edited according to the
           custom authselect profile
         ansible.builtin.set_fact:
@@ -2707,6 +2757,7 @@
     - name: Configure the root Account for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -2848,10 +2899,14 @@
       - authselect integrity check passed
   - name: Set Interval For Counting Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Set Interval For Counting Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect
@@ -2859,12 +2914,14 @@
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -3054,7 +3111,10 @@
           - authselect integrity check passed
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3076,10 +3136,14 @@
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current features to also enable them in
           the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3096,6 +3160,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3104,6 +3169,7 @@
       - name: Set Interval For Counting Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3112,36 +3178,29 @@
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Change the PAM file to be edited according to the custom
           authselect profile
         ansible.builtin.set_fact:
@@ -3170,6 +3229,7 @@
     - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -3214,7 +3274,10 @@
           - authselect integrity check passed
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3236,10 +3299,14 @@
       - name: Set Interval For Counting Failed Password Attempts - Get authselect current features to also enable them in
           the custom profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3256,6 +3323,7 @@
           profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3264,6 +3332,7 @@
       - name: Set Interval For Counting Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3272,36 +3341,29 @@
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Interval For Counting Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Interval For Counting Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Interval For Counting Failed Password Attempts - Change the PAM file to be edited according to the custom
           authselect profile
         ansible.builtin.set_fact:
@@ -3330,6 +3392,7 @@
     - name: Set Interval For Counting Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -3462,7 +3525,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -3498,22 +3560,28 @@
       - authselect integrity check passed
   - name: Set Lockout Time for Failed Password Attempts - Get authselect current features
     ansible.builtin.shell:
-      cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+      cmd: 'set -o pipefail
+
+        authselect current | tail -n+3 | awk ''{ print $2 }'''
+      executable: /bin/bash
     register: result_authselect_features
     changed_when: false
     check_mode: false
+    failed_when: false
     when:
     - result_authselect_check_cmd is success
   - name: Set Lockout Time for Failed Password Attempts - Ensure "with-faillock" feature is enabled using authselect tool
     ansible.builtin.command:
       cmd: authselect enable-feature with-faillock
     register: result_authselect_enable_feature_cmd
+    changed_when: true
     when:
     - result_authselect_check_cmd is success
     - result_authselect_features.stdout is not search("with-faillock")
   - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_enable_feature_cmd is not skipped
     - result_authselect_enable_feature_cmd is success
@@ -3532,7 +3600,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -3603,7 +3670,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -3634,7 +3700,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -3668,7 +3733,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -3721,7 +3785,10 @@
           - authselect integrity check passed
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3743,10 +3810,14 @@
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3761,6 +3832,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3769,6 +3841,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3777,36 +3850,29 @@
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -3835,6 +3901,7 @@
     - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -3878,7 +3945,10 @@
           - authselect integrity check passed
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current profile
         ansible.builtin.shell:
-          cmd: authselect current -r | awk '{ print $1 }'
+          cmd: 'set -o pipefail
+
+            authselect current -r | awk ''{ print $1 }'''
+          executable: /bin/bash
         register: result_authselect_profile
         changed_when: false
         when:
@@ -3900,10 +3970,14 @@
       - name: Set Lockout Time for Failed Password Attempts - Get authselect current features to also enable them in the custom
           profile
         ansible.builtin.shell:
-          cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+          cmd: 'set -o pipefail
+
+            authselect current | tail -n+3 | awk ''{ print $2 }'''
+          executable: /bin/bash
         register: result_authselect_features
         changed_when: false
         check_mode: false
+        failed_when: false
         when:
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
@@ -3918,6 +3992,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on the current profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3926,6 +4001,7 @@
       - name: Set Lockout Time for Failed Password Attempts - Create an authselect custom profile based on sssd profile
         ansible.builtin.command:
           cmd: authselect create-profile hardening -b sssd
+        changed_when: true
         when:
         - result_authselect_profile is not skipped
         - result_authselect_check_cmd is success
@@ -3934,36 +4010,29 @@
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile is selected
+      - name: Set Lockout Time for Failed Password Attempts - Ensure the authselect custom profile and features are selected
         ansible.builtin.command:
-          cmd: authselect select {{ authselect_custom_profile }}
+          cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
         register: result_pam_authselect_select_profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
         - authselect_current_profile is not match("custom/")
         - authselect_custom_profile is not match(authselect_current_profile)
-      - name: Set Lockout Time for Failed Password Attempts - Restore the authselect features in the custom profile
-        ansible.builtin.command:
-          cmd: authselect enable-feature {{ item }}
-        loop: '{{ result_authselect_features.stdout_lines }}'
-        register: result_pam_authselect_restore_features
-        when:
-        - result_authselect_profile is not skipped
-        - result_authselect_features is not skipped
-        - result_pam_authselect_select_profile is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
         ansible.builtin.command:
           cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+        changed_when: true
         when:
         - result_authselect_check_cmd is success
         - result_authselect_profile is not skipped
-        - result_pam_authselect_restore_features is not skipped
       - name: Set Lockout Time for Failed Password Attempts - Change the PAM file to be edited according to the custom authselect
           profile
         ansible.builtin.set_fact:
@@ -3992,6 +4061,7 @@
     - name: Set Lockout Time for Failed Password Attempts - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present.stat.exists
       - result_pam_option_removal is changed
@@ -4012,7 +4082,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4103,7 +4172,6 @@
   - CCE-89250-5
   - CJIS-5.5.3
   - DISA-STIG-RHEL-10-600425
-  - NIST-800-171-3.1.8
   - NIST-800-53-AC-7(b)
   - NIST-800-53-CM-6(a)
   - PCI-DSS-Req-8.1.7
@@ -4332,6 +4400,11 @@
   tags:
   - CCE-87289-5
   - DISA-STIG-RHEL-10-600300
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4362,6 +4435,11 @@
   tags:
   - CCE-87289-5
   - DISA-STIG-RHEL-10-600300
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4393,6 +4471,11 @@
   tags:
   - CCE-87289-5
   - DISA-STIG-RHEL-10-600300
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4423,6 +4506,11 @@
   - CCE-87852-0
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-10-600220
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4457,6 +4545,11 @@
   - CCE-87852-0
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-10-600220
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4492,6 +4585,11 @@
   - CCE-87852-0
   - CJIS-5.6.2.1.1
   - DISA-STIG-RHEL-10-600220
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(4)
@@ -4707,7 +4805,11 @@
   - CCE-88697-8
   - CJIS-5.6.2.2
   - DISA-STIG-RHEL-10-600710
-  - NIST-800-171-3.13.11
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(c)
   - NIST-800-53-IA-5(c)
@@ -4754,7 +4856,10 @@
         - authselect integrity check passed
     - name: Set PAM Password Hashing Algorithm - system-auth - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -4776,10 +4881,14 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Get authselect current features to also enable them in the
         custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -4795,6 +4904,7 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Create an authselect custom profile based on the current profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -4803,6 +4913,7 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -4811,36 +4922,29 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set PAM Password Hashing Algorithm - system-auth - Ensure the authselect custom profile is selected
+    - name: Set PAM Password Hashing Algorithm - system-auth - Ensure the authselect custom profile and features are selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set PAM Password Hashing Algorithm - system-auth - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Set PAM Password Hashing Algorithm - system-auth - Change the PAM file to be edited according to the custom authselect
         profile
       ansible.builtin.set_fact:
@@ -4893,6 +4997,7 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present is defined
       - result_authselect_present.stat.exists
@@ -4930,6 +5035,7 @@
   - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_present.stat.exists
     - "(result_pam_set_password_hashing_algorithm_systemauth_add is defined and result_pam_set_password_hashing_algorithm_systemauth_add.changed)\n\
@@ -4949,7 +5055,11 @@
   - CCE-88697-8
   - CJIS-5.6.2.2
   - DISA-STIG-RHEL-10-600710
-  - NIST-800-171-3.13.11
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(c)
   - NIST-800-53-IA-5(c)
@@ -4981,7 +5091,11 @@
   - CCE-88697-8
   - CJIS-5.6.2.2
   - DISA-STIG-RHEL-10-600710
-  - NIST-800-171-3.13.11
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(c)
   - NIST-800-53-IA-5(c)
@@ -5028,7 +5142,10 @@
         - authselect integrity check passed
     - name: Set PAM Password Hashing Algorithm - system-auth - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -5050,10 +5167,14 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Get authselect current features to also enable them in the
         custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -5069,6 +5190,7 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Create an authselect custom profile based on the current profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5077,6 +5199,7 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5085,36 +5208,29 @@
     - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set PAM Password Hashing Algorithm - system-auth - Ensure the authselect custom profile is selected
+    - name: Set PAM Password Hashing Algorithm - system-auth - Ensure the authselect custom profile and features are selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set PAM Password Hashing Algorithm - system-auth - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Set PAM Password Hashing Algorithm - system-auth - Change the PAM file to be edited according to the custom authselect
         profile
       ansible.builtin.set_fact:
@@ -5148,6 +5264,7 @@
   - name: Set PAM Password Hashing Algorithm - system-auth - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_present.stat.exists
     - result_pam_hashing_options_removal is changed
@@ -5166,7 +5283,11 @@
   - CCE-88697-8
   - CJIS-5.6.2.2
   - DISA-STIG-RHEL-10-600710
-  - NIST-800-171-3.13.11
+  - NIST-800-171-03.05.07
+  - NIST-800-171-03.05.12
+  - NIST-800-172-03.05.02E
+  - NIST-800-172-03.05.04E
+  - NIST-800-172-03.05.05E
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(c)
   - NIST-800-53-IA-5(c)
@@ -5199,7 +5320,6 @@
   tags:
   - CCE-87452-9
   - CJIS-5.6.2.1
-  - NIST-800-171-3.5.7
   - NIST-800-53-CM-6(a)
   - NIST-800-53-IA-5(1)(a)
   - NIST-800-53-IA-5(f)
@@ -5288,7 +5408,10 @@
         - authselect integrity check passed
     - name: Set number of Password Hashing Rounds - password-auth - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -5310,10 +5433,14 @@
     - name: Set number of Password Hashing Rounds - password-auth - Get authselect current features to also enable them in
         the custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -5330,6 +5457,7 @@
         profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5338,6 +5466,7 @@
     - name: Set number of Password Hashing Rounds - password-auth - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5346,36 +5475,30 @@
     - name: Set number of Password Hashing Rounds - password-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set number of Password Hashing Rounds - password-auth - Ensure the authselect custom profile is selected
+    - name: Set number of Password Hashing Rounds - password-auth - Ensure the authselect custom profile and features are
+        selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set number of Password Hashing Rounds - password-auth - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Set number of Password Hashing Rounds - password-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Set number of Password Hashing Rounds - password-auth - Change the PAM file to be edited according to the custom
         authselect profile
       ansible.builtin.set_fact:
@@ -5429,6 +5552,7 @@
     - name: Set number of Password Hashing Rounds - password-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present is defined
       - result_authselect_present.stat.exists
@@ -5475,6 +5599,7 @@
   - name: Set number of Password Hashing Rounds - password-auth - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_present.stat.exists
     - "(result_pam_accounts_password_pam_unix_rounds_password_auth_add is defined and result_pam_accounts_password_pam_unix_rounds_password_auth_add.changed)\n\
@@ -5556,7 +5681,10 @@
         - authselect integrity check passed
     - name: Set number of Password Hashing Rounds - system-auth - Get authselect current profile
       ansible.builtin.shell:
-        cmd: authselect current -r | awk '{ print $1 }'
+        cmd: 'set -o pipefail
+
+          authselect current -r | awk ''{ print $1 }'''
+        executable: /bin/bash
       register: result_authselect_profile
       changed_when: false
       when:
@@ -5578,10 +5706,14 @@
     - name: Set number of Password Hashing Rounds - system-auth - Get authselect current features to also enable them in the
         custom profile
       ansible.builtin.shell:
-        cmd: authselect current | tail -n+3 | awk '{ print $2 }'
+        cmd: 'set -o pipefail
+
+          authselect current | tail -n+3 | awk ''{ print $2 }'''
+        executable: /bin/bash
       register: result_authselect_features
       changed_when: false
       check_mode: false
+      failed_when: false
       when:
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
@@ -5598,6 +5730,7 @@
         profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b {{ authselect_current_profile }}
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5606,6 +5739,7 @@
     - name: Set number of Password Hashing Rounds - system-auth - Create an authselect custom profile based on sssd profile
       ansible.builtin.command:
         cmd: authselect create-profile hardening -b sssd
+      changed_when: true
       when:
       - result_authselect_profile is not skipped
       - result_authselect_check_cmd is success
@@ -5614,36 +5748,29 @@
     - name: Set number of Password Hashing Rounds - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=before-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set number of Password Hashing Rounds - system-auth - Ensure the authselect custom profile is selected
+    - name: Set number of Password Hashing Rounds - system-auth - Ensure the authselect custom profile and features are selected
       ansible.builtin.command:
-        cmd: authselect select {{ authselect_custom_profile }}
+        cmd: authselect select {{ authselect_custom_profile }} {{ result_authselect_features.stdout_lines | join(' ') }}
       register: result_pam_authselect_select_profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
       - authselect_current_profile is not match("custom/")
       - authselect_custom_profile is not match(authselect_current_profile)
-    - name: Set number of Password Hashing Rounds - system-auth - Restore the authselect features in the custom profile
-      ansible.builtin.command:
-        cmd: authselect enable-feature {{ item }}
-      loop: '{{ result_authselect_features.stdout_lines }}'
-      register: result_pam_authselect_restore_features
-      when:
-      - result_authselect_profile is not skipped
-      - result_authselect_features is not skipped
-      - result_pam_authselect_select_profile is not skipped
     - name: Set number of Password Hashing Rounds - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b --backup=after-hardening-custom-profile
+      changed_when: true
       when:
       - result_authselect_check_cmd is success
       - result_authselect_profile is not skipped
-      - result_pam_authselect_restore_features is not skipped
     - name: Set number of Password Hashing Rounds - system-auth - Change the PAM file to be edited according to the custom
         authselect profile
       ansible.builtin.set_fact:
@@ -5697,6 +5824,7 @@
     - name: Set number of Password Hashing Rounds - system-auth - Ensure authselect changes are applied
       ansible.builtin.command:
         cmd: authselect apply-changes -b
+      changed_when: true
       when:
       - result_authselect_present is defined
       - result_authselect_present.stat.exists
@@ -5743,6 +5871,7 @@
   - name: Set number of Password Hashing Rounds - system-auth - Ensure authselect changes are applied
     ansible.builtin.command:
       cmd: authselect apply-changes -b
+    changed_when: true
     when:
     - result_authselect_present.stat.exists
     - "(result_pam_accounts_password_pam_unix_rounds_system_auth_add is defined and result_pam_accounts_password_pam_unix_rounds_system_auth_add.changed)\n\
@@ -6037,6 +6166,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6068,6 +6202,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6095,6 +6234,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6132,6 +6276,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6160,6 +6309,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6177,6 +6331,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6205,6 +6364,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6241,6 +6405,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
@@ -6261,6 +6430,11 @@
   tags:
   - CCE-88397-5
   - DISA-STIG-RHEL-10-400280
+  - NIST-800-171-03.01.02
+  - NIST-800-171-03.13.04
+  - NIST-800-172-03.01.01E
+  - NIST-800-172-03.01.09E
+  - NIST-800-172-03.01.11E
   - NIST-800-53-AC-6(1)
   - NIST-800-53-CM-6(a)
   - PCI-DSSv4-2.2
